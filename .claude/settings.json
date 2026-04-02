@@ -83,6 +83,15 @@
     ],
     "SessionStart": [
       {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-init.py",
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "matcher": "compact|resume",
         "hooks": [
           {

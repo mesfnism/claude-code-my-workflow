@@ -70,3 +70,15 @@ When a mistake is corrected, append a `[LEARN:category]` entry below.
 [LEARN:meta] Dogfooding principles must be enforced: plan-first, spec-then-plan, quality gates, session logs → we follow our own guide.
 
 [LEARN:meta] Template development work (building infrastructure, docs) doesn't create session logs in quality_reports/ → those are for user work (slides, analysis), not meta-work. Keeps template clean for users who fork.
+
+## Dissertation Project (Ethiopian Education)
+
+[LEARN:dissertation] This project is Mesfin's PhD dissertation on Ethiopian educational history and labor market outcomes. 4 chapters: Ch1 (History/Political Economy 1908–2018), Ch2 (Comparative Ethiopia vs SSA), Ch3 (Intergenerational Inequality — IPUMS 1984/1994/2007), Ch4 (Labor Market Consequences). Writing in Word (.docx) for now.
+
+[LEARN:dissertation] Historical chapters (Ch1, Ch2) require distinguishing primary sources (government records, colonial archives, census data) from secondary literature. Causal claims in historical context need explicit mechanisms and acknowledged counterfactuals.
+
+[LEARN:dissertation] Quantitative chapters (Ch3, Ch4) use IPUMS Ethiopia census data (1984, 1994, 2007) and labor force surveys. All R scripts must document sample restrictions, variable definitions, and reproduce results exactly (replication-first protocol).
+
+[LEARN:dissertation] Comparative claims (Ethiopia vs SSA) must use the same indicators, categories, and time periods across all chapters. Inconsistencies between chapters are a critical issue — flag them immediately.
+
+[LEARN:dissertation] User prefers: concise bullet summaries first, details on request. Structured and rigorous collaboration. Check in frequently in early sessions so user can learn the workflow.
