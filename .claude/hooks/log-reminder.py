@@ -20,7 +20,7 @@ import hashlib
 from pathlib import Path
 from datetime import datetime
 
-THRESHOLD = 15
+THRESHOLD = 5
 
 
 def get_state_dir() -> Path:
@@ -95,21 +95,19 @@ def main():
     latest_log, current_mtime = find_latest_log(project_dir)
     today = datetime.now().strftime("%Y-%m-%d")
 
-    # Case 1: No session log exists at all — remind once, then let Claude work
+    # Case 1: No session log exists at all — block every time until one is created
     if latest_log is None:
-        if not state.get("no_log_reminded", False):
-            state["no_log_reminded"] = True
-            save_state(state_path, state)
-            output = {
-                "decision": "block",
-                "reason": (
-                    f"No session log exists yet. Create one at "
-                    f"quality_reports/session_logs/{today}_description.md "
-                    f"before continuing. Include the current goal and key context."
-                ),
-            }
-            json.dump(output, sys.stdout)
-        # Already reminded — let Claude proceed (it will create the log)
+        save_state(state_path, state)
+        output = {
+            "decision": "block",
+            "reason": (
+                f"No session log exists. Create one at "
+                f"quality_reports/session_logs/{today}_session.md "
+                f"before continuing. Use the template at templates/session-log.md. "
+                f"Include today's goal and key context."
+            ),
+        }
+        json.dump(output, sys.stdout)
         sys.exit(0)
 
     # Case 2: Log was updated since last check — reset everything
